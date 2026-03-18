@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazir Ho | Premium Pitch</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap');
+
+        :root {
+            --bg: #020617;
+            --brand: #00f2fe;
+            --text-main: #ffffff;
+            --text-dim: #cbd5e1; 
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        /* Permanent Top Left Logo - CHANGE 1: Span removed */
+        .permanent-logo {
+            position: absolute;
+            top: 40px;
+            left: 5%;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .permanent-logo img {
+            height: 45px;
+            width: auto;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 3D Holographic Grid Floor */
+        .grid-floor {
+            position: absolute;
+            bottom: -20%;
+            left: -50%;
+            width: 200%;
+            height: 60%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: rotateX(75deg);
+            animation: moveGrid 10s linear infinite;
+            z-index: 0;
+            mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+        }
+
+        @keyframes moveGrid {
+            0% { transform: rotateX(75deg) translateY(0); }
+            100% { transform: rotateX(75deg) translateY(50px); }
+        }
+
+        /* Giant Background Watermark Text */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.02);
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+            z-index: 1;
+            transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+            pointer-events: none;
+            letter-spacing: 5px;
+        }
+
+        /* Cinematic Phone Rig */
+        .phone-rig {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 20;
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+        }
+
+        .device {
+            width: 320px;
+            height: 700px;
+            background-color: #000;
+            border-radius: 10px;
+            border: 3px solid #1e293b;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 50px rgba(0, 242, 254, 0.15);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen {
+            width: 98.5%;
+            height: 99%;
+            border-radius: 6px;
+            background: #0f172a;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen img {
+            width: 100%;
+            height: 100%;
+            /* CHANGE 3: Changed object-fit to contain to fit full image */
+            object-fit: contain; 
+            transition: opacity 0.5s ease;
+        }
+
+        .punch-hole {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: #000;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        /* Floating Badges */
+        .floating-badges {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .f-badge {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.98));
+            border: 1px solid rgba(0, 242, 254, 0.5);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+            transition: opacity 0.5s ease;
+        }
+
+        /* CHANGE 2: Added states 1, 2, 3 to hide badges on specific slides */
+        body.state-0 .f-badge, 
+        body.state-1 .f-badge, 
+        body.state-2 .f-badge, 
+        body.state-3 .f-badge, 
+        body.state-9 .f-badge { 
+            opacity: 0; 
+        }
+
+        body:not(.state-0):not(.state-1):not(.state-2):not(.state-3):not(.state-9) .f-badge { 
+            opacity: 1; 
+        }
+
+        .f-badge-1 { top: 15%; left: -80px; }
+        .f-badge-2 { top: 45%; right: -90px; }
+        .f-badge-3 { bottom: 15%; left: -60px; }
+
+        /* Slide Content Containers */
+        .content-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 30; 
+            pointer-events: none;
+        }
+
+        .slide-text {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(2, 6, 23, 0.75); 
+            backdrop-filter: blur(12px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            pointer-events: auto;
+        }
+
+        .active-text {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .left-side {
+            left: 5%;
+            width: 38%;
+        }
+
+        .right-side {
+            left: 57%;
+            width: 38%;
+        }
+
+        .center-side {
+            left: 50%;
+            width: 70%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            background: rgba(2, 6, 23, 0.85); 
+            z-index: 40;
+        }
+
+        .badge {
+            color: var(--brand);
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: inline-block;
+            border-bottom: 2px solid var(--brand);
+            padding-bottom: 5px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin: 0 0 1rem 0;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-boxes {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 1rem;
+            text-align: left;
+        }
+        .box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--brand);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+        .box.red { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+        .box span { font-weight: bold; }
+        .box.red span { color: #fca5a5; }
+        .box span.brand { color: var(--brand); }
+
+        .hindi-slogan {
+            font-size: 1.6rem;
+            color: #fde047;
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        /* --- THE MAGIC PHONE POSITIONS --- */
+        body.state-0 .phone-rig { left: 50%; transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+        body.state-1 .phone-rig { left: 25%; transform: translate(-50%, -50%) rotateY(15deg) scale(0.95); }
+        body.state-2 .phone-rig { left: 75%; transform: translate(-50%, -50%) rotateY(-15deg) scale(0.95); }
+        body.state-3 .phone-rig { left: 50%; transform: translate(-50%, -50%) rotateY(0deg) scale(1.05); }
+        body.state-4 .phone-rig { left: 75%; transform: translate(-50%, -50%) rotateY(-15deg) scale(0.95); }
+        body.state-5 .phone-rig { left: 50%; transform: translate(-50%, -50%) rotateY(0deg) scale(1.05); }
+        body.state-6 .phone-rig { left: 25%; transform: translate(-50%, -50%) rotateY(15deg) scale(0.95); }
+        body.state-7 .phone-rig { left: 50%; transform: translate(-50%, -50%) rotateY(0deg) scale(1); }
+        body.state-8 .phone-rig { left: 25%; transform: translate(-50%, -50%) rotateY(15deg) scale(0.95); }
+        body.state-9 .phone-rig { left: 50%; transform: translate(-50%, -50%) scale(1); opacity: 0.2; } 
+
+        .nav-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: #64748b; font-weight: 700; letter-spacing: 2px; z-index: 50; pointer-events: none;}
+        .progress-bar { position: absolute; top: 0; left: 0; height: 4px; background: var(--brand); transition: width 0.4s ease; z-index: 100;}
+    </style>
+</head>
+<body class="state-0">
+
+    <div class="progress-bar" id="progress"></div>
+
+    <div class="permanent-logo">
+        <img src="96135.jpg" alt="Logo" onerror="this.style.display='none'">
+        </div>
+
+    <div class="grid-floor"></div>
+    <div class="watermark" id="watermark">HAZIR HO</div>
+
+    <div class="phone-rig">
+        <div class="device">
+            <div class="floating-badges">
+                <div class="f-badge f-badge-1">⭐ 4.9 Rated</div>
+                <div class="f-badge f-badge-2">⚡ Instant Service</div>
+                <div class="f-badge f-badge-3">🛡️ 100% Verified</div>
+            </div>
+            <div class="punch-hole"></div>
+            <div class="screen">
+                <img id="phone-img" src="96135.jpg" alt="App Screen" onerror="this.onerror=null; this.src='https://via.placeholder.com/320x700/0f172a/00f2fe?text=Image+Missing';">
+            </div>
+        </div>
+    </div>
+
+    <div class="content-layer">
+        
+        <div class="slide-text center-side active-text" id="text-0">
+            <div class="badge">STARTUP PITCH 2026</div>
+            <div class="hindi-slogan">"करो तो आदेश, हो जाएंगे पेश"</div>
+            <h1 style="font-size: 4.5rem;">Hazir Ho.</h1>
+            <p style="font-size: 1.5rem;">Bringing trust, safety, and speed to the unorganized home service market.</p>
+        </div>
+
+        <div class="slide-text right-side" id="text-1">
+            <div class="badge">THE MARKET PROBLEM</div>
+            <h1>The Customer Headache.</h1>
+            <p>Families in growing cities face the exact same frustrations every single day when trying to book local services:</p>
+            <div class="highlight-boxes">
+                <div class="box red"><span>Ignored Calls:</span> Calling 4 numbers just to find an available professional.</div>
+                <div class="box red"><span>The Time Lie:</span> "Bas 10 minute mein aa raha hu!" — takes 3 hours.</div>
+                <div class="box red"><span>Price Changing:</span> Quoting ₹200 on phone, demanding ₹500 after work.</div>
+            </div>
+        </div>
+
+        <div class="slide-text left-side" id="text-2">
+            <div class="badge">THE HIDDEN PROBLEM</div>
+            <h1>The Worker's Struggle.</h1>
+            <p>It's not just customers who suffer. Local professionals face a broken system that hurts their income:</p>
+            <div class="highlight-boxes">
+                <div class="box red"><span>Delayed Pay:</span> Waiting a whole month for shop owners to pay salaries.</div>
+                <div class="box red"><span>No Respect:</span> Treated as cheap labor, lacking professional dignity.</div>
+                <div class="box red"><span>Inconsistent Work:</span> Some days are busy, some days earn zero rupees.</div>
+            </div>
+        </div>
+
+        <div class="slide-text right-side" id="text-3">
+            <div class="badge">CUSTOMER SOLUTION</div>
+            <h1>Peace of Mind.</h1>
+            <p>We eliminate the haggling and waiting. Hazir Ho brings 50+ services straight to the customer's door with total reliability.</p>
+            <div class="highlight-boxes">
+                <div class="box"><span class="brand">100% Verified Professionals:</span> Background checked for family safety.</div>
+                <div class="box"><span class="brand">Transparent Pricing:</span> The price is locked in the app. Zero haggling.</div>
+                <div class="box"><span class="brand">Same Day Service:</span> 24-hour local support when you need it most.</div>
+            </div>
+        </div>
+
+        <div class="slide-text left-side" id="text-4">
+            <div class="badge">PARTNER SOLUTION</div>
+            <h1>Dignity & Income.</h1>
+            <div class="hindi-slogan" style="font-size:1.3rem; text-align:left;">"ना उधार की टेंशन, हर हफ्ते बरकत की बहार!"</div>
+            <p>We empower workers to become independent micro-entrepreneurs.</p>
+            <div class="highlight-boxes">
+                <div class="box"><span class="brand">नकद काम, तुरंत दाम:</span> Weekly and instant payouts. No waiting.</div>
+                <div class="box"><span class="brand">सम्मान के साथ काम:</span> Providing uniforms, tools, and respect.</div>
+                <div class="box"><span class="brand">जब मन करे, तब काम:</span> Complete flexibility to work every day of the week.</div>
+            </div>
+        </div>
+
+        <div class="slide-text right-side" id="text-5">
+            <div class="badge">THE PLATFORM</div>
+            <h1>The Super App.</h1>
+            <p>One application to organize the entire city. From AC repair and carpentry to salon treatments, pet care, and mental health counseling.</p>
+            <div class="highlight-boxes">
+                <div class="box">Over 50+ distinct service categories.</div>
+                <div class="box">Clean, frictionless booking interface.</div>
+            </div>
+        </div>
+
+        <div class="slide-text right-side" id="text-6">
+            <div class="badge">OPERATIONS</div>
+            <h1>How We Build Trust.</h1>
+            <p>We don't just let anyone on the app. Every expert goes through our strict 4-step Hazir Ho Partner process:</p>
+            <div class="highlight-boxes">
+                <div class="box"><span class="brand">1. Apply:</span> Create a detailed profile.</div>
+                <div class="box"><span class="brand">2. Get Verified:</span> Strict KYC verification and bank details.</div>
+                <div class="box"><span class="brand">3. Training:</span> Mandatory sessions on working processes & etiquette.</div>
+                <div class="box"><span class="brand">4. Earn:</span> Accept bookings and build their local reputation.</div>
+            </div>
+        </div>
+
+        <div class="slide-text left-side" id="text-7">
+            <div class="badge">REVENUE</div>
+            <h1>The Business Model.</h1>
+            <p>We do not burn cash on discounts. We have a highly profitable, two-step business model designed for local sustainability.</p>
+            <div class="highlight-boxes">
+                <div class="box"><span class="brand">Steady Commissions:</span> A flat, transparent fee earned automatically on every successful service booking.</div>
+                <div class="box"><span class="brand">B2B Supply Sales:</span> A secondary marketplace selling wholesale tools and materials directly to our working partners.</div>
+            </div>
+        </div>
+
+        <div class="slide-text right-side" id="text-8">
+            <div class="badge">TRACTION</div>
+            <h1>Our Launchpad.</h1>
+            <p>We are not just an idea. We are executing locally right now.</p>
+            <div class="highlight-boxes">
+                <div class="box"><span class="brand">Local Ground Game:</span> Active marketing and physical pamphlets currently deployed across the city.</div>
+                <div class="box"><span class="brand">Headquarters:</span> Operating with an established local presence.</div>
+            </div>
+        </div>
+
+        <div class="slide-text center-side" id="text-9">
+            <div class="badge">WHY WE WILL WIN</div>
+            <h1>The Winning Edge.</h1>
+            <p style="font-size: 1.4rem;">Many startups solve half the problem. Hazir Ho solves both sides of the market. We provide safety for the customer, and dignity for the worker.</p>
+            <h2 style="color: var(--brand); margin-top: 2rem; font-size: 2.5rem;">Ready to Dominate.</h2>
+        </div>
+
+    </div>
+
+    <div class="nav-hint">CLICK OR PRESS SPACEBAR TO ADVANCE</div>
+
+    <script>
+        const totalStates = 10;
+        let currentState = 0;
+
+        // The specific photo mapping you requested
+        const images = {
+            0: "96135.jpg",
+            1: "96226.png",
+            2: "96227.png",
+            3: "96214.jpg",
+            4: "96219.jpg",
+            5: "96218.jpg",
+            6: "96225.png",
+            7: "96223.jpg",
+            8: "96135.jpg",
+            9: "96135.jpg"
+        };
+
+        const watermarks = {
+            0: "HAZIR HO",
+            1: "🔧 PLUMBER",
+            2: "⚡ ELECTRICIAN",
+            3: "🪚 CARPENTER",
+            4: "💅 BEAUTICIAN",
+            5: "🧹 CLEANER",
+            6: "⚙️ MECHANIC",
+            7: "🧰 TECHNICIAN",
+            8: "🪴 GARDENER",
+            9: "HAZIR HO"
+        };
+
+        function updateState() {
+            document.body.className = `state-${currentState}`;
+
+            document.querySelectorAll('.slide-text').forEach((el, index) => {
+                if (index === currentState) {
+                    el.classList.add('active-text');
+                } else {
+                    el.classList.remove('active-text');
+                }
+            });
+
+            document.getElementById('progress').style.width = `${((currentState + 1) / totalStates) * 100}%`;
+            document.getElementById('watermark').innerText = watermarks[currentState];
+
+            const img = document.getElementById('phone-img');
+            img.style.opacity = 0;
+            setTimeout(() => {
+                img.src = images[currentState];
+                img.style.opacity = 1;
+            }, 400); 
+        }
+
+        document.addEventListener('click', () => {
+            currentState = (currentState + 1) % totalStates;
+            updateState();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === ' ' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                currentState = (currentState + 1) % totalStates;
+                updateState();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                currentState = (currentState - 1 + totalStates) % totalStates;
+                updateState();
+            }
+        });
+
+        updateState();
+    </script>
+</body>
+</html>
